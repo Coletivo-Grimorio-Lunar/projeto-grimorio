@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://crk0557pkimfg"]
+
+[sub_resource type="Gradient" id="Gradient_1su0k"]
+colors = PackedColorArray(0, 0, 0, 1, 1, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_u6wbd"]
+gradient = SubResource("Gradient_1su0k")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_u6wbd"]
+size = Vector2(66, 66)
+
+[node name="CharacterBody2D" type="CharacterBody2D" unique_id=996728021]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1248835021]
+texture = SubResource("GradientTexture2D_u6wbd")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=431347014]
+shape = SubResource("RectangleShape2D_u6wbd")

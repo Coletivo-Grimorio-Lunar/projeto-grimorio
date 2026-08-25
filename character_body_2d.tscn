@@ -1,6 +1,15 @@
 [gd_scene format=3 uid="uid://df67lpaqommw0"]
 
-[ext_resource type="Script" uid="uid://cgjkcqiu33tbp" path="res://character_body_2d.gd" id="1_f50pn"]
+[ext_resource type="Script" uid="uid://cgjkcqiu33tbp" path="res://player.gd" id="1_f50pn"]
+[ext_resource type="Script" uid="uid://d0lfd8hurbdql" path="res://scripts/state_machine.gd" id="2_ij6vw"]
+[ext_resource type="Script" uid="uid://b86kshqq56bj3" path="res://scripts/state_idle.gd" id="3_ghijl"]
+[ext_resource type="Script" uid="uid://du5otdah26h0p" path="res://scripts/state_move.gd" id="4_44cfe"]
+[ext_resource type="Script" uid="uid://dp3wbj8obw0f6" path="res://scripts/state_air.gd" id="5_dd465"]
+[ext_resource type="Script" uid="uid://dbcqkgtc62w4m" path="res://scripts/state_grapple_pendulum.gd" id="6_lhvu3"]
+[ext_resource type="Script" uid="uid://cfe5rpgjvyuje" path="res://grapple_pull.gd" id="7_4sjlk"]
+[ext_resource type="Script" uid="uid://b6rkgktoqfdne" path="res://homing_attack.gd" id="8_qp52p"]
+[ext_resource type="Script" uid="uid://771846ug0agd" path="res://state_grapple_wall.gd" id="9_6ct3r"]
+[ext_resource type="Script" uid="uid://cex3vgsl0wdeh" path="res://state_grapple_vertical.gd" id="10_1kp85"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_u6wbd"]
 
@@ -10,7 +19,7 @@ colors = PackedColorArray(0.77481467, 0.3248438, 0.6853258, 1, 1, 1, 1, 1)
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_u6wbd"]
 gradient = SubResource("Gradient_ij6vw")
 
-[node name="CharacterBody2D" type="CharacterBody2D" unique_id=253063280]
+[node name="Player" type="CharacterBody2D" unique_id=253063280]
 script = ExtResource("1_f50pn")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=67674890]
@@ -27,3 +36,31 @@ texture = SubResource("GradientTexture2D_u6wbd")
 points = PackedVector2Array(0, 1, 39, 1)
 width = 4.0
 default_color = Color(1, 0, 0, 1)
+
+[node name="StateMachine" type="Node" parent="." unique_id=591462532 node_paths=PackedStringArray("initial_state")]
+script = ExtResource("2_ij6vw")
+initial_state = NodePath("Idle")
+
+[node name="Idle" type="Node" parent="StateMachine" unique_id=68585779]
+script = ExtResource("3_ghijl")
+
+[node name="Move" type="Node" parent="StateMachine" unique_id=11465202]
+script = ExtResource("4_44cfe")
+
+[node name="Air" type="Node" parent="StateMachine" unique_id=1669217943]
+script = ExtResource("5_dd465")
+
+[node name="GrapplePendulum" type="Node" parent="StateMachine" unique_id=1821935799]
+script = ExtResource("6_lhvu3")
+
+[node name="GrapplePull" type="Node" parent="StateMachine" unique_id=1752813720]
+script = ExtResource("7_4sjlk")
+
+[node name="HomingAttack" type="Node" parent="StateMachine" unique_id=1934536464]
+script = ExtResource("8_qp52p")
+
+[node name="GrappleWall" type="Node" parent="StateMachine" unique_id=894277772]
+script = ExtResource("9_6ct3r")
+
+[node name="GrappleVertical" type="Node" parent="StateMachine" unique_id=1298682273]
+script = ExtResource("10_1kp85")

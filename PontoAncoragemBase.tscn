@@ -1,12 +1,17 @@
 [gd_scene format=3 uid="uid://bl5hui2gelet5"]
 
+[ext_resource type="Script" uid="uid://c7ufarjltip3b" path="res://ponto_ancoragem.gd" id="1_yjt17"]
+
 [sub_resource type="Gradient" id="Gradient_yc5i5"]
-colors = PackedColorArray(0, 0, 0, 1, 1, 1, 0, 1)
+colors = PackedColorArray(0, 0, 0, 1, 0.972549, 0.95686275, 1, 1)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_j0ui7"]
 gradient = SubResource("Gradient_yc5i5")
 
 [node name="Area2D" type="Area2D" unique_id=1446836698 groups=["grapple_points"]]
+script = ExtResource("1_yjt17")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1669408770]
+position = Vector2(0, -1)
+scale = Vector2(0.453125, 0.453125)
 texture = SubResource("GradientTexture2D_j0ui7")

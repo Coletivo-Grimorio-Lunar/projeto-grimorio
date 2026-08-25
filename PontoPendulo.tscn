@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://dmmbg6ondj5u4"]
+
+[ext_resource type="PackedScene" uid="uid://bl5hui2gelet5" path="res://PontoAncoragemBase.tscn" id="1_1b7h1"]
+
+[node name="Pendulo_Area2D" unique_id=1446836698 instance=ExtResource("1_1b7h1")]
+
+[node name="Sprite2D" parent="." index="0" unique_id=1669408770]
+modulate = Color(1, 1, 0, 1)

@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://df67lpaqommw0"]
+
+[ext_resource type="Script" uid="uid://cgjkcqiu33tbp" path="res://character_body_2d.gd" id="1_f50pn"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_u6wbd"]
+
+[sub_resource type="Gradient" id="Gradient_ij6vw"]
+colors = PackedColorArray(0.77481467, 0.3248438, 0.6853258, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_u6wbd"]
+gradient = SubResource("Gradient_ij6vw")
+
+[node name="CharacterBody2D" type="CharacterBody2D" unique_id=253063280]
+script = ExtResource("1_f50pn")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=67674890]
+shape = SubResource("CapsuleShape2D_u6wbd")
+
+[node name="RayCast2D" type="RayCast2D" parent="." unique_id=2110854038]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=106474886]
+position = Vector2(1.1920929e-07, 1.1920929e-06)
+scale = Vector2(0.29785156, 0.40625)
+texture = SubResource("GradientTexture2D_u6wbd")
+
+[node name="ChicoteVisual" type="Line2D" parent="." unique_id=1497736619]
+points = PackedVector2Array(0, 1, 39, 1)
+width = 4.0
+default_color = Color(1, 0, 0, 1)

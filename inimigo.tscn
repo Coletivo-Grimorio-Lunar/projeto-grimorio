@@ -14,5 +14,5 @@ size = Vector2(66, 66)
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1248835021]
 texture = SubResource("GradientTexture2D_u6wbd")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=431347014]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=431347014 groups=["enemies"]]
 shape = SubResource("RectangleShape2D_u6wbd")

@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://clugar6hl8pxh"]
+
+[ext_resource type="PackedScene" uid="uid://bl5hui2gelet5" path="res://PontoAncoragemBase.tscn" id="1_agq46"]
+
+[node name="Parede_Area2D" unique_id=1446836698 instance=ExtResource("1_agq46")]
+modulate = Color(0.54228055, 0.25684854, 1, 1)
+tipo_movimento = 1

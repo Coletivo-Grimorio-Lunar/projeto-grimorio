@@ -3,7 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://q3qpr0r65xnt" path="res://Pixel_Adventure_Assets/Terrain/Terrain (16x16).png" id="1_0f027"]
 [ext_resource type="PackedScene" uid="uid://df67lpaqommw0" path="res://character_body_2d.tscn" id="2_2c62f"]
 [ext_resource type="PackedScene" uid="uid://crk0557pkimfg" path="res://inimigo.tscn" id="3_gyfs4"]
-[ext_resource type="PackedScene" uid="uid://bl5hui2gelet5" path="res://static_body_2d.tscn" id="4_d5x1h"]
+[ext_resource type="PackedScene" uid="uid://bl5hui2gelet5" path="res://PontoAncoragemBase.tscn" id="4_d5x1h"]
 [ext_resource type="PackedScene" uid="uid://fmq4rpxvcq21" path="res://caixa.tscn" id="5_8mm7a"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_8mm7a"]

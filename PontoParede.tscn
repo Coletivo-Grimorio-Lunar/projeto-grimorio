@@ -4,4 +4,3 @@
 
 [node name="Parede_Area2D" unique_id=1446836698 instance=ExtResource("1_agq46")]
 modulate = Color(0.54228055, 0.25684854, 1, 1)
-tipo_movimento = 1

@@ -9,9 +9,9 @@ gradient = SubResource("Gradient_1su0k")
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_u6wbd"]
 size = Vector2(66, 66)
 
-[node name="CharacterBody2D" type="CharacterBody2D" unique_id=996728021]
+[node name="Inimigo" type="CharacterBody2D" unique_id=996728021 groups=["enemies"]]
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1248835021]
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1248835021 groups=["enemies"]]
 texture = SubResource("GradientTexture2D_u6wbd")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=431347014 groups=["enemies"]]

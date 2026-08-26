@@ -12,7 +12,7 @@ config_version=5
 
 config/name="projeto-grimorio"
 config/version="v0.0.1-proto"
-run/main_scene="uid://cl07fa5gc24qh"
+run/main_scene="uid://c2w7sipycstq1"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 

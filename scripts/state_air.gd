@@ -3,9 +3,7 @@ class_name State_Air
 
 # Mapeamento: Chave (Enum do Ponto) -> Valor (Nome do Estado na FSM)
 const GRAPPLE_STATES_MAP: Dictionary = {
-	PontoAncoragem.TipoMovimento.PENDULO_HORIZONTAL: "grapplependulum",
 	PontoAncoragem.TipoMovimento.PUXAO_PAREDE: "grapplewall",
-	PontoAncoragem.TipoMovimento.PUXAO_VERTICAL: "grapplevertical",
 	PontoAncoragem.TipoMovimento.HOMMING_ATTACK: "hommingAttack"
 }
 
@@ -37,17 +35,22 @@ func physics_update(delta: float):
 
 # Iniciar Chicote (Arquitetura Inteligente via Dicionário)
 	if Input.is_action_just_pressed("grapple"):
+		print("--- TENTATIVA DE GANCHO INICIADA ---")
+		
 		var ponto = player.encontrar_ponto_mais_proximo()
-
 		if ponto and GRAPPLE_STATES_MAP.has(ponto.tipo_movimento):
-
-		# REGRA DE DESIGN: O jogador DEVE estar abaixo da linha do ponto.
-		# (Y do jogador precisa ser MAIOR que o Y do ponto)
 			if player.global_position.y > ponto.global_position.y:
-				var proximo_estado = GRAPPLE_STATES_MAP[ponto.tipo_movimento]
-				transitioned.emit(self, proximo_estado)
+				transitioned.emit(self, GRAPPLE_STATES_MAP[ponto.tipo_movimento])
 			else:
-				# Opcional: Adicionar um som de "falha" aqui no futuro para dar feedback ao jogador
-				pass 
-				
-		return
+				print("Falha: Jogador está acima do ponto de ancoragem.")
+			return
+			
+		print("Nenhum ponto de cenário. Buscando inimigo...")
+		var inimigo = player.encontrar_alvo("enemies")
+		
+		if inimigo:
+			print("SUCESSO: Inimigo encontrado! Trocando de estado...")
+			# Lembre-se de checar se a string abaixo bate com o nome do nó na cena
+			transitioned.emit(self, "homingattack") 
+		else:
+			print("FALHA: Nenhum inimigo no grupo 'enemies' a menos de ", player.max_grapple_distance, " pixels.")
